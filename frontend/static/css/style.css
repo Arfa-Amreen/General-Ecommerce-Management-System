@@ -1,0 +1,11 @@
+.hero {
+  min-height: 320px;
+  background: linear-gradient(135deg, #212529 0%, #495057 100%);
+}
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  background: #e9ecef;
+}
+.card { transition: transform .15s ease; }
+.card:hover { transform: translateY(-3px); }
