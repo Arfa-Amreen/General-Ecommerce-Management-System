@@ -398,3 +398,57 @@ SELECT TRIGGER_NAME, STATUS
 FROM USER_TRIGGERS
 WHERE TRIGGER_NAME LIKE 'TRG_%'
 ORDER BY TRIGGER_NAME;
+
+
+CREATE OR REPLACE TRIGGER TRG_CHECK_PRODUCT_STOCK
+BEFORE INSERT OR UPDATE ON ORDER_DETAILS
+FOR EACH ROW
+DECLARE
+    V_AVAILABLE_STOCK INVENTORY.QUANTITY%TYPE;
+    V_REQUIRED_STOCK NUMBER;
+    V_ORDER_STATUS ORDERS.ORDER_STATUS%TYPE;
+BEGIN
+    SELECT ORDER_STATUS
+    INTO V_ORDER_STATUS
+    FROM ORDERS
+    WHERE ORDER_ID = :NEW.ORDER_ID;
+
+    IF V_ORDER_STATUS IN ('Shipped', 'Delivered', 'Cancelled') THEN
+        RAISE_APPLICATION_ERROR(
+            -20015,
+            'Order details cannot be changed after shipping, delivery or cancellation.'
+        );
+    END IF;
+
+    V_REQUIRED_STOCK := :NEW.QUANTITY;
+
+    IF UPDATING THEN
+        V_REQUIRED_STOCK := :NEW.QUANTITY - :OLD.QUANTITY;
+    END IF;
+
+    IF V_REQUIRED_STOCK > 0 THEN
+
+        SELECT QUANTITY
+        INTO V_AVAILABLE_STOCK
+        FROM INVENTORY
+        WHERE PRODUCT_ID = :NEW.PRODUCT_ID
+        FOR UPDATE;
+
+        IF V_REQUIRED_STOCK > V_AVAILABLE_STOCK THEN
+            RAISE_APPLICATION_ERROR(
+                -20002,
+                'Insufficient stock! Available quantity: '
+                || V_AVAILABLE_STOCK
+            );
+        END IF;
+
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(
+            -20003,
+            'Order or inventory record does not exist.'
+        );
+END;
+/
