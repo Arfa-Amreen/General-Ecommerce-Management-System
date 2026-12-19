@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+  <!-- Welcome -->
+  <div class="mb-4">
+    <h1 class="fw-bold">Welcome, {{ customer_name or "Customer" }}! 👋</h1>
+    <p class="text-muted">
+      Manage your account, orders and shopping activity.
+    </p>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="row g-4 mb-5">
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body p-4">
+          <div style="font-size: 2rem;">📦</div>
+          <h4 class="fw-bold mt-3">My Orders</h4>
+          <p class="text-muted">
+            View your previous and current orders.
+          </p>
+          <a href="/orders" class="btn btn-primary">
+            View Orders
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body p-4">
+          <div style="font-size: 2rem;">⭐</div>
+          <h4 class="fw-bold mt-3">My Reviews</h4>
+          <p class="text-muted">
+            Manage reviews for products you purchased.
+          </p>
+          <a href="/reviews" class="btn btn-outline-primary">
+            View Reviews
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body p-4">
+          <div style="font-size: 2rem;">↩️</div>
+          <h4 class="fw-bold mt-3">Returns</h4>
+          <p class="text-muted">
+            Check your return requests and their status.
+          </p>
+          <a href="/returns" class="btn btn-outline-primary">
+            View Returns
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Account Information -->
+  <div class="card">
+    <div class="card-body p-4">
+
+      <h3 class="fw-bold mb-4">Account Information</h3>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <div class="border rounded p-3">
+            <small class="text-muted">Full Name</small>
+            <div class="fw-semibold mt-1">
+              {{ customer_name or "Customer Name" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-3">
+            <small class="text-muted">Email Address</small>
+            <div class="fw-semibold mt-1">
+              {{ customer_email or "customer@example.com" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-3">
+            <small class="text-muted">Phone Number</small>
+            <div class="fw-semibold mt-1">
+              {{ customer_phone or "03XX-XXXXXXX" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-3">
+            <small class="text-muted">Payment Method</small>
+            <div class="fw-semibold mt-1">
+              Cash on Delivery
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-4">
+        <a href="/products" class="btn btn-primary">
+          🛍️ Continue Shopping
+        </a>
+
+        <a href="/" class="btn btn-outline-secondary ms-2">
+          Back to Home
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="mb-4">
+            <span class="badge bg-primary mb-2">FINAL STEP</span>
+            <h1 class="fw-bold">Checkout</h1>
+            <p class="text-muted">
+                Enter your delivery information and place your order.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Customer Information -->
+            <div class="col-lg-7">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-4">
+                            📍 Delivery Information
+                        </h4>
+
+                        <form action="/place-order" method="post">
+
+                            <div class="row g-3">
+
+                                <!-- Full Name -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="full_name"
+                                        class="form-control"
+                                        placeholder="Enter your full name"
+                                        required
+                                    >
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        class="form-control"
+                                        placeholder="03XX-XXXXXXX"
+                                        required
+                                    >
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        class="form-control"
+                                        placeholder="example@email.com"
+                                    >
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Complete Address
+                                    </label>
+
+                                    <textarea
+                                        name="address"
+                                        class="form-control"
+                                        rows="3"
+                                        placeholder="House/Street/Area"
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <!-- City -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        City
+                                    </label>
+
+                                    <select
+                                        name="city"
+                                        class="form-select"
+                                        required
+                                    >
+                                        <option value="">Select City</option>
+                                        <option>Islamabad</option>
+                                        <option>Lahore</option>
+                                        <option>Karachi</option>
+                                        <option>Rawalpindi</option>
+                                        <option>Faisalabad</option>
+                                        <option>Multan</option>
+                                        <option>Gujranwala</option>
+                                        <option>Sahiwal</option>
+                                        <option>Okara</option>
+                                        <option>Peshawar</option>
+                                        <option>Quetta</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+
+                                <!-- Province -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        Province
+                                    </label>
+
+                                    <select
+                                        name="province"
+                                        class="form-select"
+                                        required
+                                    >
+                                        <option value="">Select Province</option>
+                                        <option>Punjab</option>
+                                        <option>Sindh</option>
+                                        <option>Khyber Pakhtunkhwa</option>
+                                        <option>Balochistan</option>
+                                        <option>Gilgit-Baltistan</option>
+                                        <option>Azad Kashmir</option>
+                                    </select>
+                                </div>
+
+                                <!-- Postal Code -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        Postal Code
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="postal_code"
+                                        class="form-control"
+                                        placeholder="e.g. 57000"
+                                    >
+                                </div>
+
+                            </div>
+
+                            <!-- Payment -->
+                            <div class="mt-5">
+
+                                <h4 class="fw-bold mb-3">
+                                    💵 Payment Method
+                                </h4>
+
+                                <div class="border rounded-3 p-3 bg-light">
+
+                                    <div class="form-check">
+
+                                        <input
+                                            class="form-check-input"
+                                            type="radio"
+                                            name="payment_method"
+                                            id="cod"
+                                            value="COD"
+                                            checked
+                                        >
+
+                                        <label
+                                            class="form-check-label fw-semibold"
+                                            for="cod"
+                                        >
+                                            Cash on Delivery
+                                        </label>
+
+                                    </div>
+
+                                    <small class="text-muted ms-4">
+                                        Pay when your order arrives.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg w-100 mt-4"
+                            >
+                                🛍️ Place Order
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-4">
+                            Order Summary
+                        </h4>
+
+                        {% for item in cart_items %}
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+                                <strong>
+                                    {{ item.product_name }}
+                                </strong>
+
+                                <small class="d-block text-muted">
+                                    Qty: {{ item.quantity }}
+                                </small>
+                            </div>
+
+                            <strong>
+                                Rs. {{ "{:,.0f}".format(item.price * item.quantity) }}
+                            </strong>
+
+                        </div>
+
+                        {% endfor %}
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Subtotal</span>
+                            <strong>
+                                Rs. {{ "{:,.0f}".format(cart_total) }}
+                            </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Delivery</span>
+                            <strong>Free</strong>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-bold fs-5">
+                                Total
+                            </span>
+
+                            <span class="fw-bold text-primary fs-4">
+                                Rs. {{ "{:,.0f}".format(cart_total) }}
+                            </span>
+                        </div>
+
+                        <div class="alert alert-success mt-4 mb-0">
+                            🔒 Your information is handled securely.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

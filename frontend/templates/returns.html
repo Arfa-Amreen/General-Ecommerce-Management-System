@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}My Returns - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+  <div class="mb-4">
+    <h1 class="fw-bold">My Returns ↩️</h1>
+    <p class="text-muted">
+      Track your return requests and their current status.
+    </p>
+  </div>
+
+  {% if returns %}
+
+    <div class="row g-4">
+
+      {% for item in returns %}
+
+      <div class="col-12">
+
+        <div class="card">
+          <div class="card-body p-4">
+
+            <div class="row align-items-center g-3">
+
+              <div class="col-md-2">
+                <small class="text-muted">Return ID</small>
+                <h5 class="fw-bold mb-0">
+                  #{{ item.return_id }}
+                </h5>
+              </div>
+
+              <div class="col-md-3">
+                <small class="text-muted">Product</small>
+                <div class="fw-semibold">
+                  {{ item.product_name }}
+                </div>
+              </div>
+
+              <div class="col-md-3">
+                <small class="text-muted">Reason</small>
+                <div>
+                  {{ item.reason }}
+                </div>
+              </div>
+
+              <div class="col-md-2">
+                <small class="text-muted">Date</small>
+                <div>
+                  {{ item.return_date }}
+                </div>
+              </div>
+
+              <div class="col-md-2">
+                {% if item.status == "Approved" %}
+                  <span class="badge bg-success">
+                    Approved
+                  </span>
+                {% elif item.status == "Pending" %}
+                  <span class="badge bg-warning text-dark">
+                    Pending
+                  </span>
+                {% elif item.status == "Rejected" %}
+                  <span class="badge bg-danger">
+                    Rejected
+                  </span>
+                {% else %}
+                  <span class="badge bg-secondary">
+                    {{ item.status }}
+                  </span>
+                {% endif %}
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      {% endfor %}
+
+    </div>
+
+  {% else %}
+
+    <div class="card text-center">
+      <div class="card-body py-5">
+
+        <div style="font-size: 3rem;">↩️</div>
+
+        <h3 class="fw-bold mt-3">No Return Requests</h3>
+
+        <p class="text-muted">
+          You currently have no return requests.
+        </p>
+
+        <a href="/orders" class="btn btn-primary">
+          View My Orders
+        </a>
+
+      </div>
+    </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}
