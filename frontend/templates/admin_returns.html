@@ -1,0 +1,128 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Manage Returns - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container pt-4">
+    <a href="/admin" class="btn btn-outline-dark">
+        ← Back to Admin Dashboard
+    </a>
+</div>
+
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Manage Returns â†©ï¸</h2>
+        <p class="text-muted mb-0">
+            Review and manage customer return requests.
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">Return ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in returns %}
+
+                        <tr>
+                            <td class="ps-4">
+                                <strong>#{{ item.return_id }}</strong>
+                            </td>
+
+                            <td>
+                                {{ item.customer_name }}
+                            </td>
+
+                            <td>
+                                <strong>{{ item.product_name }}</strong>
+                            </td>
+
+                            <td>
+                                {{ item.reason }}
+                            </td>
+
+                            <td>
+                                {{ item.return_date }}
+                            </td>
+
+                            <td>
+                                {% if item.status == "Approved" %}
+                                    <span class="badge bg-success">
+                                        Approved
+                                    </span>
+                                {% elif item.status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                {% elif item.status == "Rejected" %}
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ item.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary">
+                                    View
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-success">
+                                    Approve
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger">
+                                    Reject
+                                </button>
+
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+                                <h5>No return requests found</h5>
+                                <p class="text-muted">
+                                    Customer return requests will appear here.
+                                </p>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

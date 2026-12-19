@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Products - ShopEase{% endblock %}
+
+{% block content %}
+
+<!-- Products Header -->
+<section class="py-5 bg-dark text-white">
+    <div class="container text-center">
+        <span class="badge bg-warning text-dark mb-3">SHOP OUR COLLECTION</span>
+        <h1 class="fw-bold display-5">All Products</h1>
+        <p class="lead mb-0">
+            Find everything you need in one place.
+        </p>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="py-5">
+    <div class="container">
+
+        <!-- Search & Categories -->
+        <div class="row align-items-center mb-4 g-3">
+
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-1">Our Products</h2>
+                <p class="text-muted mb-0">
+                    Browse our latest collection
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <form action="/products" method="get">
+                    <div class="input-group">
+                        <input
+                            type="search"
+                            name="q"
+                            class="form-control"
+                            placeholder="Search products..."
+                            value="{{ search_query|default('') }}"
+                        >
+                        <button class="btn btn-dark" type="submit">
+                            🔍 Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Category Buttons -->
+        <div class="d-flex flex-wrap gap-2 mb-5">
+
+            <a href="/products"
+               class="btn {% if not selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                All
+            </a>
+
+            {% for category in categories %}
+            <a href="/products?category={{ category }}"
+               class="btn {% if selected_category == category %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                {{ category }}
+            </a>
+            {% endfor %}
+
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row g-4">
+
+            {% for product in products %}
+
+            <div class="col-md-6 col-lg-4 col-xl-3">
+
+                <div class="card h-100">
+
+                    <img
+                        src="{{ product.image_url }}"
+                        class="card-img-top"
+                        alt="{{ product.product_name }}"
+                    >
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge bg-light text-dark align-self-start mb-2">
+                            {{ product.category_name }}
+                        </span>
+
+                        <h5 class="card-title">
+                            {{ product.product_name }}
+                        </h5>
+
+                        <h4 class="fw-bold text-primary mb-2">
+                            Rs. {{ "{:,.0f}".format(product.price) }}
+                        </h4>
+
+                        {% if product.quantity > 0 %}
+                            <p class="text-success mb-3">
+                                ✓ In Stock ({{ product.quantity }})
+                            </p>
+                        {% else %}
+                            <p class="text-danger mb-3">
+                                ✕ Out of Stock
+                            </p>
+                        {% endif %}
+
+                        <a
+                            href="/products/{{ product.product_id }}"
+                            class="btn btn-dark mt-auto"
+                        >
+                            View Details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <div style="font-size: 4rem;">🔍</div>
+                    <h3 class="fw-bold mt-3">No Products Found</h3>
+                    <p class="text-muted">
+                        Try another search or category.
+                    </p>
+                    <a href="/products" class="btn btn-dark">
+                        View All Products
+                    </a>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

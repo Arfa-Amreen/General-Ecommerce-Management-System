@@ -1,0 +1,106 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Manage Categories - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container pt-4">
+    <a href="/admin" class="btn btn-outline-dark">
+        ← Back to Admin Dashboard
+    </a>
+</div>
+
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Manage Categories ðŸ“‚</h2>
+            <p class="text-muted mb-0">
+                Add, update and manage product categories.
+            </p>
+        </div>
+
+        <button class="btn btn-primary">
+            + Add Category
+        </button>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Products</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for category in categories %}
+
+                        <tr>
+                            <td class="ps-4">
+                                <strong>{{ category.category_id }}</strong>
+                            </td>
+
+                            <td>
+                                <strong>{{ category.category_name }}</strong>
+                            </td>
+
+                            <td>
+                                {{ category.description }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ category.product_count }}
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <h5>No categories found</h5>
+                                <p class="text-muted">
+                                    Add your first category to get started.
+                                </p>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
