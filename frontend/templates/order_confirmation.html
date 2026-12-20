@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmed - ShopEase{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="card shadow-sm mx-auto" style="max-width: 850px;">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="display-4">✅</div>
+                    <h1 class="fw-bold">Order Placed Successfully!</h1>
+                    <p class="text-muted">Thank you for shopping with ShopEase.</p>
+                </div>
+
+                <div class="alert alert-success">
+                    Your order has been saved successfully. Please keep your order number for reference.
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <strong>Order Number</strong>
+                        <div>#{{ order.order_id }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Order Date</strong>
+                        <div>{{ order.order_date }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Order Status</strong>
+                        <div>{{ order.order_status }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Payment</strong>
+                        <div>{{ order.payment_method }} — {{ order.payment_status }}</div>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold">Items Ordered</h4>
+                {% for item in items %}
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <div>
+                        <strong>{{ item.product_name }}</strong>
+                        <small class="d-block text-muted">
+                            {{ item.quantity }} × Rs. {{ "{:,.0f}".format(item.unit_price) }}
+                        </small>
+                    </div>
+                    <strong>Rs. {{ "{:,.0f}".format(item.subtotal) }}</strong>
+                </div>
+                {% endfor %}
+
+                <div class="d-flex justify-content-between mt-4">
+                    <h4 class="fw-bold">Total</h4>
+                    <h4 class="fw-bold text-primary">Rs. {{ "{:,.0f}".format(order.amount) }}</h4>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('products') }}" class="btn btn-primary">
+                        Continue Shopping
+                    </a>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline-secondary ms-2">
+                        Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -56,8 +56,11 @@
               <div class="col-md-2">
                 <small class="text-muted">Payment</small>
                 <div class="fw-semibold">
-                  Cash on Delivery
-                </div>
+                  {{ order.payment_method }}
+                  <small class="text-muted d-block">
+                      {{ order.payment_status or "Pending" }}
+                  </small>
+              </div>
               </div>
 
               <div class="col-md-2 text-md-end">
@@ -89,9 +92,10 @@
                 Order placed successfully.
               </span>
 
-              <button class="btn btn-outline-primary btn-sm">
-                View Details
-              </button>
+              <a href="{{ url_for('order_details', order_id=order.order_id) }}"
+              class="btn btn-outline-primary btn-sm">
+               View Details
+           </a>
             </div>
 
           </div>

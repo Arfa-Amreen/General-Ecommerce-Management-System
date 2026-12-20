@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Shopping Cart - ShopEase{% endblock %}
@@ -7,176 +8,202 @@
 <section class="py-5">
     <div class="container">
 
-        <!-- Page Heading -->
-        <div class="mb-4">
-            <span class="badge bg-primary mb-2">YOUR SHOPPING CART</span>
-            <h1 class="fw-bold">Shopping Cart 🛒</h1>
-            <p class="text-muted">
-                Review your selected products before checkout.
-            </p>
-        </div>
+        <h1 class="fw-bold mb-4">🛒 Shopping Cart</h1>
 
-        <div class="row g-4">
+        {% if message %}
+            <div class="alert alert-info alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endif %}
 
-            <!-- Cart Items -->
-            <div class="col-lg-8">
+        {% if cart_items %}
 
-                {% for item in cart_items %}
+            <div class="row g-4">
 
-                <div class="card mb-3">
-                    <div class="card-body">
+                <!-- Cart Products -->
+                <div class="col-lg-8">
 
-                        <div class="row align-items-center g-3">
+                    {% for item in cart_items %}
 
-                            <!-- Image -->
-                            <div class="col-4 col-md-2">
-                                <img
-                                    src="{{ item.image_url }}"
-                                    alt="{{ item.product_name }}"
-                                    class="img-fluid rounded"
-                                    style="height: 90px; width: 100%; object-fit: contain;"
-                                >
+                        <div class="card shadow-sm border-0 rounded-4 mb-3">
+
+                            <div class="card-body p-4">
+
+                                <div class="row align-items-center g-3">
+
+                                    <!-- Product Image -->
+                                    <div class="col-4 col-md-3">
+                                        <img
+                                            src="{{ item.image_url }}"
+                                            alt="{{ item.product_name }}"
+                                            class="img-fluid rounded-3"
+                                            style="height: 120px; width: 100%; object-fit: contain;"
+                                        >
+                                    </div>
+
+                                    <!-- Product Information -->
+                                    <div class="col-8 col-md-5">
+
+                                        <h5 class="fw-bold mb-2">
+                                            {{ item.product_name }}
+                                        </h5>
+
+                                        <p class="text-muted mb-1">
+                                            {{ item.category_name }}
+                                        </p>
+
+                                        <p class="text-primary fw-bold mb-0">
+                                            Rs. {{ "{:,.0f}".format(item.price) }}
+                                        </p>
+
+                                        <small class="text-muted">
+                                            {{ item.quantity }} available in stock
+                                        </small>
+
+                                    </div>
+
+                                    <!-- Quantity and Subtotal -->
+                                    <div class="col-7 col-md-2">
+
+                                        <form
+                                            action="{{ url_for('update_cart', product_id=item.product_id) }}"
+                                            method="POST"
+                                        >
+
+                                            <label class="form-label fw-semibold">
+                                                Quantity
+                                            </label>
+
+                                            <input
+                                                type="number"
+                                                name="quantity"
+                                                value="{{ item.cart_quantity }}"
+                                                min="1"
+                                                max="{{ item.quantity }}"
+                                                class="form-control mb-2"
+                                                required
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-primary btn-sm"
+                                            >
+                                                Update
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                    <div class="col-5 col-md-2 text-end">
+
+                                        <p class="fw-bold mb-2">
+                                            Rs. {{ "{:,.0f}".format(item.subtotal) }}
+                                        </p>
+
+                                        <form
+                                            action="{{ url_for('remove_from_cart', product_id=item.product_id) }}"
+                                            method="POST"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                            >
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
                             </div>
 
-                            <!-- Product -->
-                            <div class="col-8 col-md-4">
-                                <span class="badge bg-light text-dark mb-1">
-                                    {{ item.category_name }}
-                                </span>
+                        </div>
 
-                                <h5 class="fw-bold mb-1">
-                                    {{ item.product_name }}
+                    {% endfor %}
+
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+
+                    <div class="card shadow-sm border-0 rounded-4">
+
+                        <div class="card-body p-4">
+
+                            <h4 class="fw-bold mb-4">
+                                Order Summary
+                            </h4>
+
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Total Items</span>
+                                <strong>{{ total_items }}</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Subtotal</span>
+                                <strong>
+                                    Rs. {{ "{:,.0f}".format(total_amount) }}
+                                </strong>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between mb-4">
+                                <h5 class="fw-bold">Total</h5>
+                                <h5 class="text-primary fw-bold">
+                                    Rs. {{ "{:,.0f}".format(total_amount) }}
                                 </h5>
-
-                                <p class="text-primary fw-semibold mb-0">
-                                    Rs. {{ "{:,.0f}".format(item.price) }}
-                                </p>
                             </div>
 
-                            <!-- Quantity -->
-                            <div class="col-6 col-md-3">
-                                <label class="form-label small fw-semibold">
-                                    Quantity
-                                </label>
+                            <a
+                                href="/checkout"
+                                class="btn btn-primary btn-lg w-100 mb-3"
+                            >
+                                Proceed to Checkout
+                            </a>
 
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    value="{{ item.quantity }}"
-                                    min="1"
-                                >
-                            </div>
-
-                            <!-- Remove -->
-                            <div class="col-6 col-md-3 text-md-end">
-                                <p class="fw-bold mb-2">
-                                    Rs. {{ "{:,.0f}".format(item.price * item.quantity) }}
-                                </p>
-
-                                <button
-                                    class="btn btn-outline-danger btn-sm"
-                                    type="button"
-                                >
-                                    🗑 Remove
-                                </button>
-                            </div>
+                            <a
+                                href="/products"
+                                class="btn btn-outline-dark w-100"
+                            >
+                                ← Continue Shopping
+                            </a>
 
                         </div>
 
                     </div>
-                </div>
 
-                {% else %}
-
-                <!-- Empty Cart -->
-                <div class="card text-center py-5">
-                    <div class="card-body">
-
-                        <div style="font-size: 5rem;">
-                            🛒
-                        </div>
-
-                        <h2 class="fw-bold mt-3">
-                            Your Cart is Empty
-                        </h2>
-
-                        <p class="text-muted">
-                            You haven't added any products yet.
-                        </p>
-
-                        <a
-                            href="/products"
-                            class="btn btn-primary btn-lg"
-                        >
-                            Start Shopping →
-                        </a>
-
-                    </div>
-                </div>
-
-                {% endfor %}
-
-            </div>
-
-            <!-- Order Summary -->
-            <div class="col-lg-4">
-
-                <div class="card shadow-sm">
-                    <div class="card-body p-4">
-
-                        <h4 class="fw-bold mb-4">
-                            Order Summary
-                        </h4>
-
-                        <div class="d-flex justify-content-between mb-3">
-                            <span>Subtotal</span>
-                            <strong>
-                                Rs. {{ "{:,.0f}".format(cart_total) }}
-                            </strong>
-                        </div>
-
-                        <div class="d-flex justify-content-between mb-3">
-                            <span>Delivery</span>
-                            <strong>Calculated at checkout</strong>
-                        </div>
-
-                        <hr>
-
-                        <div class="d-flex justify-content-between mb-4">
-                            <span class="fw-bold">Total</span>
-                            <span class="fw-bold text-primary fs-5">
-                                Rs. {{ "{:,.0f}".format(cart_total) }}
-                            </span>
-                        </div>
-
-                        <a
-                            href="/checkout"
-                            class="btn btn-primary w-100 btn-lg"
-                        >
-                            Proceed to Checkout →
-                        </a>
-
-                        <a
-                            href="/products"
-                            class="btn btn-outline-dark w-100 mt-2"
-                        >
-                            Continue Shopping
-                        </a>
-
-                        <div class="mt-4 p-3 bg-light rounded-3 text-center">
-                            💵 <strong>Cash on Delivery</strong>
-                            <br>
-                            <small class="text-muted">
-                                Currently available payment method
-                            </small>
-                        </div>
-
-                    </div>
                 </div>
 
             </div>
 
-        </div>
+        {% else %}
+
+            <!-- Empty Cart -->
+            <div class="text-center py-5">
+
+                <div class="display-1 mb-3">🛒</div>
+
+                <h3 class="fw-bold">
+                    Your cart is empty!
+                </h3>
+
+                <p class="text-muted mb-4">
+                    You haven't added any products to your shopping cart yet.
+                </p>
+
+                <a href="/products" class="btn btn-primary btn-lg px-4">
+                    Start Shopping
+                </a>
+
+            </div>
+
+        {% endif %}
 
     </div>
 </section>
