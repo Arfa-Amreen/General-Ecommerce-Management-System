@@ -447,7 +447,7 @@ SELECT
         ELSE 'Missing'
     END AS PASSWORD_STATUS,
     CREATED_AT
-FROM CUSTOMERS
+FROM CUSTOMERS;
 WHERE EMAIL = 'shopease.test2026@example.com';
 
 

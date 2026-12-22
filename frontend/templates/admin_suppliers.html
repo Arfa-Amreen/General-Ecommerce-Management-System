@@ -15,15 +15,16 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Manage Suppliers ðŸ¢</h2>
+            <h2 class="fw-bold mb-1">Manage suppliers</h2>
             <p class="text-muted mb-0">
                 Add, update and manage your product suppliers.
             </p>
         </div>
 
-        <button class="btn btn-primary">
-            + Add Supplier
-        </button>
+        <a href="{{ url_for('admin_add_supplier') }}"
+   class="btn btn-primary">
+    + Add Supplier
+</a>
     </div>
 
     <div class="card shadow-sm border-0">
@@ -39,7 +40,7 @@
                             <th>Supplier Name</th>
                             <th>Phone</th>
                             <th>Email</th>
-                            <th>City</th>
+                            <th>Address</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -66,18 +67,26 @@
                             </td>
 
                             <td>
-                                {{ supplier.city }}
+                                {{ supplier.address }}
                             </td>
 
                             <td class="text-center">
 
-                                <button class="btn btn-sm btn-outline-primary">
-                                    Edit
-                                </button>
+                                <a href="{{ url_for('admin_edit_supplier', supplier_id=supplier.supplier_id) }}"
+   class="btn btn-sm btn-warning">
+    Edit
+</a>
 
-                                <button class="btn btn-sm btn-outline-danger">
-                                    Delete
-                                </button>
+<form method="POST"
+      action="{{ url_for('admin_delete_supplier', supplier_id=supplier.supplier_id) }}"
+      style="display:inline;"
+      onsubmit="return confirm('Are you sure you want to delete this supplier?');">
+
+    <button type="submit" class="btn btn-sm btn-danger">
+        Delete
+    </button>
+
+</form>
 
                             </td>
                         </tr>

@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{% if mode == "add" %}Add Category{% else %}Edit Category{% endif %} - ShopEase
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <a href="{{ url_for('admin_categories') }}"
+           class="btn btn-outline-dark">
+            ← Back to Categories
+        </a>
+    </div>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+
+        <div class="card-header bg-dark text-white p-3">
+            <h3 class="mb-0">
+                {% if mode == "add" %}
+                    Add New Category 📂
+                {% else %}
+                    Edit Category ✏️
+                {% endif %}
+            </h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category_type, message in messages %}
+                    <div class="alert alert-{{ category_type }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        Category Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="category_name"
+                        class="form-control"
+                        required
+                        maxlength="100"
+                        value="{{ category.category_name if category else '' }}"
+                        placeholder="Enter category name"
+                    >
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        Parent Category
+                    </label>
+
+                    <select
+                        name="parent_category_id"
+                        class="form-select"
+                    >
+                        <option value="">None (Main Category)</option>
+
+                        {% for parent in parent_categories %}
+
+                        <option
+                            value="{{ parent[0] }}"
+                            {% if category and category.parent_category_id == parent[0] %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ parent[1] }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    {% if mode == "add" %}
+                        Save Category
+                    {% else %}
+                        Update Category
+                    {% endif %}
+                </button>
+
+                <a href="{{ url_for('admin_categories') }}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

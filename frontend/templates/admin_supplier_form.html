@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{% if supplier %}Edit Supplier{% else %}Add Supplier{% endif %} - ShopEase
+{% endblock %}
+
+{% block content %}
+<div class="container pt-4">
+
+    <a href="{{ url_for('admin_suppliers') }}"
+       class="btn btn-outline-dark mb-3">
+        ← Back to Suppliers
+    </a>
+
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-4">
+            {% if supplier %}Edit Supplier{% else %}Add Supplier{% endif %}
+        </h2>
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Supplier Name *</label>
+                <input type="text"
+                       name="supplier_name"
+                       class="form-control"
+                       value="{{ supplier.supplier_name if supplier else '' }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       value="{{ supplier.email if supplier else '' }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text"
+                       name="phone"
+                       class="form-control"
+                       value="{{ supplier.phone if supplier else '' }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea name="address"
+                          class="form-control"
+                          rows="3">{{ supplier.address if supplier else '' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                {% if supplier %}Update Supplier{% else %}Save Supplier{% endif %}
+            </button>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

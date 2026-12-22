@@ -1,4 +1,5 @@
-﻿{% extends "base.html" %}
+﻿
+{% extends "base.html" %}
 
 {% block title %}Manage Returns - ShopEase{% endblock %}
 
@@ -10,11 +11,10 @@
     </a>
 </div>
 
-
 <div class="container py-5">
 
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">Manage Returns â†©ï¸</h2>
+        <h2 class="fw-bold mb-1">Manage Returns</h2>
         <p class="text-muted mb-0">
             Review and manage customer return requests.
         </p>
@@ -33,6 +33,7 @@
                             <th>Customer</th>
                             <th>Product</th>
                             <th>Reason</th>
+                            <th>Quantity</th>
                             <th>Date</th>
                             <th>Status</th>
                             <th class="text-center">Actions</th>
@@ -44,39 +45,44 @@
                         {% for item in returns %}
 
                         <tr>
+
                             <td class="ps-4">
                                 <strong>#{{ item.return_id }}</strong>
                             </td>
 
-                            <td>
-                                {{ item.customer_name }}
-                            </td>
+                            <td>{{ item.customer_name }}</td>
 
                             <td>
                                 <strong>{{ item.product_name }}</strong>
                             </td>
 
-                            <td>
-                                {{ item.reason }}
-                            </td>
+                            <td>{{ item.reason }}</td>
 
-                            <td>
-                                {{ item.return_date }}
-                            </td>
+                            <td>{{ item.quantity }}</td>
+
+                            <td>{{ item.return_date }}</td>
 
                             <td>
                                 {% if item.status == "Approved" %}
                                     <span class="badge bg-success">
                                         Approved
                                     </span>
-                                {% elif item.status == "Pending" %}
+
+                                {% elif item.status == "Requested" %}
                                     <span class="badge bg-warning text-dark">
-                                        Pending
+                                        Requested
                                     </span>
+
                                 {% elif item.status == "Rejected" %}
                                     <span class="badge bg-danger">
                                         Rejected
                                     </span>
+
+                                {% elif item.status == "Completed" %}
+                                    <span class="badge bg-primary">
+                                        Completed
+                                    </span>
+
                                 {% else %}
                                     <span class="badge bg-secondary">
                                         {{ item.status }}
@@ -86,25 +92,61 @@
 
                             <td class="text-center">
 
-                                <button class="btn btn-sm btn-outline-primary">
-                                    View
-                                </button>
+                                <div class="d-flex gap-1 justify-content-center flex-wrap">
 
-                                <button class="btn btn-sm btn-outline-success">
-                                    Approve
-                                </button>
+                                    <a href="{{ url_for('admin_return_details', return_id=item.return_id) }}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
 
-                                <button class="btn btn-sm btn-outline-danger">
-                                    Reject
-                                </button>
+                                    {% if item.status == "Requested" %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('admin_update_return_status', return_id=item.return_id) }}">
+
+                                            <input type="hidden"
+                                                   name="status"
+                                                   value="Approved">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-success">
+                                                Approve
+                                            </button>
+
+                                        </form>
+
+                                        <form method="POST"
+                                              action="{{ url_for('admin_update_return_status', return_id=item.return_id) }}">
+
+                                            <input type="hidden"
+                                                   name="status"
+                                                   value="Rejected">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                Reject
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="text-muted small">
+                                            No actions
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
 
                             </td>
+
                         </tr>
 
                         {% else %}
 
                         <tr>
-                            <td colspan="7" class="text-center py-5">
+                            <td colspan="8" class="text-center py-5">
                                 <h5>No return requests found</h5>
                                 <p class="text-muted">
                                     Customer return requests will appear here.

@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Return Details - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <a href="{{ url_for('admin_returns') }}"
+       class="btn btn-outline-dark mb-4">
+        ← Back to Returns
+    </a>
+
+    <h2 class="fw-bold mb-4">
+        Return Request #{{ item.return_id }}
+    </h2>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Customer Information</h5>
+
+            <p><strong>Name:</strong> {{ item.customer_name }}</p>
+            <p><strong>Email:</strong> {{ item.email }}</p>
+            <p><strong>Phone:</strong> {{ item.phone or 'N/A' }}</p>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Return Information</h5>
+
+            <p><strong>Return ID:</strong> #{{ item.return_id }}</p>
+            <p><strong>Order ID:</strong> #{{ item.order_id }}</p>
+            <p><strong>Product:</strong> {{ item.product_name }}</p>
+            <p><strong>Purchased Quantity:</strong> {{ item.purchased_quantity }}</p>
+            <p><strong>Return Quantity:</strong> {{ item.quantity }}</p>
+
+            <p>
+                <strong>Unit Price:</strong>
+                Rs. {{ "{:,.0f}".format(item.unit_price) }}
+            </p>
+
+            <p><strong>Reason:</strong> {{ item.reason }}</p>
+            <p><strong>Request Date:</strong> {{ item.request_date }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if item.status == "Approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif item.status == "Requested" %}
+                    <span class="badge bg-warning text-dark">Requested</span>
+                {% elif item.status == "Rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                    <span class="badge bg-primary">{{ item.status }}</span>
+                {% endif %}
+            </p>
+
+        </div>
+    </div>
+
+    {% if item.status == "Requested" %}
+
+    <div class="d-flex gap-2">
+
+        <form method="POST"
+              action="{{ url_for('admin_update_return_status', return_id=item.return_id) }}">
+
+            <input type="hidden" name="status" value="Approved">
+
+            <button type="submit" class="btn btn-success">
+                Approve Return
+            </button>
+
+        </form>
+
+        <form method="POST"
+              action="{{ url_for('admin_update_return_status', return_id=item.return_id) }}">
+
+            <input type="hidden" name="status" value="Rejected">
+
+            <button type="submit" class="btn btn-danger">
+                Reject Return
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

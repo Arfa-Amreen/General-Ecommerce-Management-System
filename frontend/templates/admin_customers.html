@@ -1,4 +1,5 @@
-﻿{% extends "base.html" %}
+﻿
+{% extends "base.html" %}
 
 {% block title %}Manage Customers - ShopEase{% endblock %}
 
@@ -10,13 +11,12 @@
     </a>
 </div>
 
-
 <div class="container py-5">
 
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">Manage Customers ðŸ‘¥</h2>
+        <h2 class="fw-bold mb-1">Manage Customers</h2>
         <p class="text-muted mb-0">
-            View and manage registered customers.
+            View registered customers and their order history.
         </p>
     </div>
 
@@ -34,7 +34,7 @@
                             <th>Email</th>
                             <th>Phone</th>
                             <th>City</th>
-                            <th>Status</th>
+                            <th>Account</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -52,40 +52,23 @@
                                 <strong>{{ customer.customer_name }}</strong>
                             </td>
 
-                            <td>
-                                {{ customer.email }}
-                            </td>
+                            <td>{{ customer.email }}</td>
+
+                            <td>{{ customer.phone or 'N/A' }}</td>
+
+                            <td>{{ customer.city }}</td>
 
                             <td>
-                                {{ customer.phone }}
-                            </td>
-
-                            <td>
-                                {{ customer.city }}
-                            </td>
-
-                            <td>
-                                {% if customer.status == "Active" %}
-                                    <span class="badge bg-success">
-                                        Active
-                                    </span>
-                                {% else %}
-                                    <span class="badge bg-secondary">
-                                        Inactive
-                                    </span>
-                                {% endif %}
+                                <span class="badge bg-success">
+                                    Registered
+                                </span>
                             </td>
 
                             <td class="text-center">
-
-                                <button class="btn btn-sm btn-outline-primary">
+                                <a href="{{ url_for('admin_customer_details', customer_id=customer.customer_id) }}"
+                                   class="btn btn-sm btn-outline-primary">
                                     View
-                                </button>
-
-                                <button class="btn btn-sm btn-outline-danger">
-                                    Disable
-                                </button>
-
+                                </a>
                             </td>
                         </tr>
 
@@ -114,4 +97,3 @@
 </div>
 
 {% endblock %}
-

@@ -14,7 +14,7 @@
 <div class="container py-5">
 
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">Manage Inventory ðŸ“¦</h2>
+        <h2 class="fw-bold mb-1">Manage Inventory</h2>
         <p class="text-muted mb-0">
             Monitor product stock and inventory levels.
         </p>
@@ -34,7 +34,7 @@
                             <th>Price</th>
                             <th>Current Stock</th>
                             <th>Status</th>
-                            <th class="text-center">Actions</th>
+                            <th class="text-center">Update Stock / Reorder Level</th>
                         </tr>
                     </thead>
 
@@ -64,7 +64,7 @@
                                     <span class="badge bg-danger">
                                         Out of Stock
                                     </span>
-                                {% elif product.quantity <= 10 %}
+                                    {% elif product.quantity <= product.reorder_level %}
                                     <span class="badge bg-warning text-dark">
                                         Low Stock
                                     </span>
@@ -77,9 +77,35 @@
 
                             <td class="text-center">
 
-                                <button class="btn btn-sm btn-outline-primary">
-                                    Update Stock
-                                </button>
+                                
+<form method="POST"
+      action="{{ url_for('admin_update_inventory', product_id=product.product_id) }}"
+      class="d-flex align-items-center justify-content-center gap-2">
+
+    <input type="number"
+           name="quantity"
+           class="form-control form-control-sm"
+           value="{{ product.quantity }}"
+           min="0"
+           required
+           style="width: 85px;"
+           title="Current stock">
+
+    <input type="number"
+           name="reorder_level"
+           class="form-control form-control-sm"
+           value="{{ product.reorder_level }}"
+           min="0"
+           required
+           style="width: 85px;"
+           title="Reorder level">
+
+    <button type="submit"
+            class="btn btn-sm btn-outline-primary">
+        Update
+    </button>
+</form>
+
 
                             </td>
                         </tr>

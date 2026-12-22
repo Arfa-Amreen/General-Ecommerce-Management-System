@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Details - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <a href="{{ url_for('admin_customers') }}"
+       class="btn btn-outline-dark mb-4">
+        ← Back to Customers
+    </a>
+
+    <h2 class="fw-bold mb-4">
+        Customer #{{ customer.customer_id }}
+    </h2>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Customer Information</h5>
+
+            <p><strong>Name:</strong> {{ customer.customer_name }}</p>
+            <p><strong>Email:</strong> {{ customer.email }}</p>
+            <p><strong>Phone:</strong> {{ customer.phone or 'N/A' }}</p>
+            <p><strong>Registration Date:</strong> {{ customer.created_at }}</p>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Delivery Addresses</h5>
+
+            {% for address in addresses %}
+
+                <div class="border rounded p-3 mb-3">
+
+                    <p>{{ address.street }}</p>
+
+                    <p>
+                        {{ address.city }}
+                        {% if address.province %}, {{ address.province }}{% endif %}
+                    </p>
+
+                    <p>{{ address.postal_code or '' }}</p>
+                    <p>{{ address.country or '' }}</p>
+
+                </div>
+
+            {% else %}
+
+                <p class="text-muted">No delivery addresses found.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Order History</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                        <tr>
+                            <td>#{{ order.order_id }}</td>
+                            <td>{{ order.order_date }}</td>
+                            <td>
+                                Rs. {{ "{:,.0f}".format(order.total) }}
+                            </td>
+                            <td>{{ order.status }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                This customer has no orders.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
